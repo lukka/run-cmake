@@ -46,6 +46,7 @@ function main() {
             const runVcpkgEnvFormatString = actionLib.getInput(vcpkgglobals.runVcpkgEnvFormatStringInput, false);
             yield runcmakelib.CMakeRunner.run(actionLib, workflowPreset, workflowPresetCmdStringFormat, configurePreset, configurePresetCmdStringFormat, configurePresetAdditionalArgs, buildPreset, buildPresetCmdStringFormat, buildPresetAdditionalArgs, testPreset, testPresetCmdStringFormat, testPresetAdditionalArgs, packagePreset, packagePresetCmdStringFormat, packagePresetAdditionalArgs, runVcpkgEnvFormatString);
             actionLib.info('run-cmake action execution succeeded');
+            actionLib.info('Consider sponsoring via the Open Source Maintenance Fee if you use this action commercially: https://github.com/sponsors/lukka (https://opensourcemaintenancefee.org)');
             process.exitCode = 0;
         }
         catch (err) {
