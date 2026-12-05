@@ -2,6 +2,8 @@
 
 [![Coverage Status](https://coveralls.io/repos/github/lukka/run-cmake/badge.svg?branch=main)](https://coveralls.io/github/lukka/run-cmake?branch=main)
 
+[![Open Source Maintenance Fee](https://img.shields.io/badge/Open%20Source%20Maintenance%20Fee-Sponsor-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/lukka)
+
 - [Quickstart with a C++ project template](#quickstart-with-a-c-project-template)
 - [**run-cmake@v10** runs CMake with CMakePresets.json](#run-cmakev10-runs-cmake-with-cmakepresetsjson)
   - [Quickstart with instructions](#quickstart-with-instructions)
@@ -11,6 +13,7 @@
   - [Flowchart](#flowchart)
   - [Samples](#samples)
   - [Who is using `run-cmake`](#who-is-using-run-cmake)
+- [Sponsoring / Open Source Maintenance Fee](#sponsoring--open-source-maintenance-fee)
 - [License](#license)
 - [Disclaimer](#disclaimer)
 - [Contributing](#contributing)
@@ -232,6 +235,14 @@ _Checkmarks_ indicates whether the samples "uses" or specifies the thing in the 
 ## Who is using `run-cmake`
 
 [This graph](https://lukka.github.io/graph/graph.html) shows the list of public repositories with more than 25 stars using `run-cmake`.
+
+<br>
+
+# Sponsoring / Open Source Maintenance Fee
+
+This action is free and open source under the [MIT License](LICENSE.txt).
+
+If your organization uses `get-cmake`, `run-cmake`, or `run-vcpkg` in revenue-generating work, you are invited to support ongoing maintenance by paying the [Open Source Maintenance Fee](https://opensourcemaintenancefee.org) via [GitHub Sponsors](https://github.com/sponsors/lukka). One sponsorship covers all three actions.
 
 <br>
 
