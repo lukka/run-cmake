@@ -2,10 +2,17 @@ name: 'build-test'
 
 on:
   push:
+    branches:
+      - v10
+      - main
   pull_request:
   schedule:
-    - cron: '0 1 * * FRI'
+    - cron: '37 4 * * FRI'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -17,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
     
     env:
       VCPKG_ROOT:
@@ -40,7 +47,10 @@ jobs:
     - run: npm run lint
     - run: npm run pack
     - run: npm run test
+    # coverallsapp/homebrew-coveralls has no Intel macOS bottle, so brew install
+    # builds Crystal from source on macos-15-intel; Linux and Windows still upload coverage.
     - name: Coveralls
+      if: runner.os != 'macOS'
       uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -50,12 +60,13 @@ jobs:
         debug: true
 
   tests:
+    needs: build_and_test
     name: '${{ matrix.os }}: functional tests'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, macos-15-intel, windows-latest]
 
     env:
       VCPKG_ROOT:
