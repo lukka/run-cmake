@@ -59,24 +59,9 @@ jobs:
         base-path: ${{ runner.os != 'macOS' && '__tests__/theAssets/vcpkg_project/' || '' }}
         debug: true
 
-  tests:
-    needs: build_and_test
-    name: '${{ matrix.os }}: functional tests'
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-15-intel, windows-latest]
-
-    env:
-      VCPKG_ROOT:
-    steps:
-    - name: checkout this action
-      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      with:
-        submodules: true
-
-    - uses: lukka/get-cmake@latest
+    - name: Clean test build directory before functional tests
+      run: rm -rf __tests__/theAssets/builds
+      shell: bash
 
     - name: test for run-cmake (Ninja)
       uses: ./
